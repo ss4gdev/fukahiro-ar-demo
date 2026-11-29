@@ -1,0 +1,120 @@
+import {history as trialHistory} from '../20261126-brush-alva-grain-tracks-v041/measurement.mjs';
+
+const versions=['v057','v058'];
+const desk=document.querySelector('#desk'), load=document.querySelector('#load');
+const table=document.querySelector('#results tbody');
+const note=document.querySelector('#history-note');
+const compactKey='fukahiro-v057-v058-comparison-v1';
+const records=new Map();
+const valid=(v,min=0)=>Number.isFinite(v)&&v>=min;
+const key=row=>row.version+'/'+row.id;
+
+function measure(row){
+    if(!row || !versions.includes(row.version) || row.asset!=='Brush PLY' ||
+        row.improvement!=='spread' || !valid(row.endMs) || typeof row.id!=='string' ||
+        !Number.isFinite(Date.parse(row.id)))return null;
+    const e=row.events||{}, m=row.manual||{}, placed=valid(e.placeButtonEnabledMs)&&
+        valid(e.placedMs,e.placeButtonEnabledMs)&&valid(e.firstDishFrameMs,e.placedMs);
+    const replaced=Array.isArray(row.anchorEvents)&&row.anchorEvents.some(event=>event?.event==='manual-replace');
+    return {id:row.id,version:row.version,desk:row.desk,load:row.load,table:e.tableMs??null,
+        ready:e.placeButtonEnabledMs??null,placed,width:placed&&!replaced&&valid(m.widthCm,.001)?m.widthCm:null,
+        drift:placed&&!replaced&&valid(m.driftAt30Cm)?m.driftAt30Cm:null,
+        reconnect:row.cameraDelivery?.autoReconnects??null};
+}
+function merge(next){
+    if(!next)return;
+    const old=records.get(key(next));
+    const current={...next,width:next.width??old?.width??null,drift:next.drift??old?.drift??null};
+    records.set(key(next),current);
+}
+function selection(){
+    for(const picker of [desk,load]){
+        const value=new URL(location.href).searchParams.get(picker.id);
+        if([...picker.options].some(option=>option.value===value))picker.value=value;
+    }
+}
+function range(values,format){
+    if(!values.length)return '未測定';
+    const min=Math.min(...values),max=Math.max(...values);
+    return (min===max?format(min):format(min)+'〜'+format(max))+'（'+values.length+'回）';
+}
+function values(rows,name){return rows.map(row=>row[name]).filter(v=>valid(v));}
+const seconds=ms=>(ms/1000).toFixed(3);
+const cm=value=>Number(value.toFixed(2)).toString();
+const metrics=[
+    ['attempts','終了した試行',rows=>rows.length+'回'],
+    ['placed','配置・描画',rows=>rows.filter(r=>r.placed).length+' / '+rows.length+'回'],
+    ['table','机面初検出（秒）',rows=>range(values(rows,'table'),seconds)],
+    ['ready','配置可能（秒）',rows=>range(values(rows,'ready'),seconds)],
+    ['width','皿の外幅（cm）',rows=>range(values(rows,'width'),cm)],
+    ['drift','最大のずれ（cm）',rows=>{const a=values(rows,'drift');return a.length?cm(Math.max(...a))+'（'+a.length+'回）':'未測定';}],
+    ['reconnect','カメラ再接続',rows=>{const a=values(rows,'reconnect');return a.length?a.reduce((x,y)=>x+y,0)+'回（'+a.length+'試行）':'未記録';}],
+    ['joint','全条件を満たす',rows=>rows.filter(r=>r.placed && valid(r.ready) && r.ready<2000 &&
+        valid(r.width,23.75) && r.width<=26.25 && valid(r.drift) && r.drift<=3).length+' / '+rows.length+'回']
+];
+function refresh(imported=[]){
+    let previous=[];
+    try{previous=JSON.parse(localStorage.getItem(compactKey)||'[]');}catch{}
+    if(Array.isArray(previous)){
+        for(const row of previous){
+            if(row && versions.includes(row.version) && typeof row.id==='string' && !records.has(key(row)))merge(row);
+        }
+    }
+    const full=trialHistory();
+    if(Array.isArray(full))for(const row of full)merge(measure(row));
+    if(Array.isArray(imported))for(const row of imported)merge(row);
+    // Retain the most recent ten complete attempts per comparison condition.
+    const ordered=[...records.values()].sort((a,b)=>b.id.localeCompare(a.id)),counts=new Map(),latest=[];
+    for(const row of ordered){
+        const group=[row.version,row.desk,row.load].join('/'),count=counts.get(group)||0;
+        if(count<10){counts.set(group,count+1);latest.push(row);}
+    }
+    try{
+        const next=JSON.stringify(latest);
+        if(next!==localStorage.getItem(compactKey))localStorage.setItem(compactKey,next);
+    }catch{}
+    const data=versions.map(version=>latest.filter(row=>row.version===version&&row.desk===desk.value&&row.load===load.value));
+    note.textContent=data.some(group=>group.length)?'選んだ机・読み込み条件で、各版の直近10回までを表示しています。':
+        'この条件の測定結果はまだありません。';
+    table.replaceChildren();
+    for(const [id,label,format] of metrics){
+        const tr=document.createElement('tr'),th=document.createElement('th');
+        tr.dataset.metric=id;th.scope='row';th.textContent=label;tr.append(th);
+        for(const rows of data){const td=document.createElement('td');td.textContent=rows.length?format(rows):'—';tr.append(td);}
+        table.append(tr);
+    }
+}
+function links(){
+    for(const v of versions){
+        const link=document.getElementById('open-'+v);
+        const url=new URL(link.href);
+        url.searchParams.set('desk',desk.value);
+        url.searchParams.set('load',load.value);
+        link.href=url.href;
+    }
+}
+function choose(){
+    const url=new URL(location.href);
+    url.searchParams.set('desk',desk.value);url.searchParams.set('load',load.value);
+    window.history.replaceState(null,'',url);links();refresh();
+}
+desk.addEventListener('change',choose);load.addEventListener('change',choose);
+window.addEventListener('pageshow',()=>{selection();links();refresh();});
+window.addEventListener('storage',refresh);
+document.querySelector('#import-trials').addEventListener('change',async event=>{
+    const accepted=[];
+    let skipped=0;
+    for(const file of event.target.files){
+        try{
+            const json=JSON.parse(await file.text());
+            for(const row of Array.isArray(json)?json:[json]){
+                const current=measure(row);
+                if(current)accepted.push(current);else skipped++;
+            }
+        }catch{skipped++;}
+    }
+    event.target.value='';
+    refresh(accepted);document.querySelector('#import-status').textContent=accepted.length+'件を読み込みました。'+
+        (skipped?skipped+'件は形式または対象版が異なるため集計できませんでした。':'');
+});
+selection();links();refresh();
