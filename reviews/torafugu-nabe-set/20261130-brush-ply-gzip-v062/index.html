@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深廣｜とらふぐ鍋セットの軽量版を比べる</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;color:#203d35;background:#f7f5ef}
+*{box-sizing:border-box}body{margin:0}main{max-width:44rem;margin:auto;padding:clamp(1.25rem,5vw,2.5rem) 1.1rem 3rem}
+header{border-bottom:1px solid #b9c7bd;padding-bottom:1rem}header p{margin:0;color:#526b5d}h1{font-size:clamp(1.55rem,5vw,2.15rem);line-height:1.25;margin:.5rem 0}
+h2{font-size:1.24rem;line-height:1.5;margin:1.25rem 0 .45rem}p{font-size:.95rem;line-height:1.65;margin:.35rem 0 .8rem}small{font-size:.82rem;color:#486155}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.65rem 0}button,.action{font:inherit;font-weight:600;border:1px solid #8ba194;border-radius:.55rem;background:#fff;color:#254b3d;padding:.65rem .95rem;min-height:44px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.main-action,button[aria-pressed=true]{background:#204d3c;color:#fff;border-color:#204d3c}button:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #ab601b;outline-offset:2px}
+#frame{width:100%;aspect-ratio:4/3;background:#111714;border-radius:.7rem;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
+#compare{margin-top:1.2rem;border-top:1px solid #c9d2c8}#status{min-height:1.6em;font-size:.88rem;color:#385947}#status[data-state=error]{color:#873621}
+</style>
+</head>
+<body><main>
+<header><p>深廣</p><h1>とらふぐ鍋セット</h1></header>
+<section aria-labelledby="ar-title"><h2 id="ar-title">机に置いて比べる</h2>
+<p>同じ机と照明で、両方の版をお試しください。iPhoneのSafariでカメラと動きの利用を許可すると始められます。</p>
+<div class="row">
+<a id="packed-ar" class="action main-action" href="./ar.html?improvement=spread&amp;desk=unspecified&amp;load=unknown&amp;review=1">4.80 MB版で机に置く</a>
+<a id="original-ar" class="action" href="../20261130-brush-alva-motion-v061/?improvement=spread&amp;desk=unspecified&amp;load=unknown&amp;review=1">元版で机に置く</a>
+</div>
+<p><small>元版 v061 のPLYは8.81 MB、転送は約5.60 MB。軽量版 v062 は4.80 MBのファイルを受け取り、端末で同じPLYに戻して描画します。</small></p>
+<details><summary>読み込み時間を記録する</summary><p>各版で「ARを開始」を押し、配置したら「終了」から測定票を保存してください。初回を比べる場合は、3D比較を開く前にお試しください。</p></details>
+</section>
+<section id="compare" aria-labelledby="compare-title"><h2 id="compare-title">同じ角度で見比べる</h2>
+<p>ふぐの身の境目としっとりしたツヤを、正面・斜め・横から確認できます。版を切り替えても向きと拡大率を引き継ぎます。</p>
+<button id="open-view" type="button">3D比較を開く</button>
+<div id="panel" hidden>
+<div class="row" role="group" aria-label="表示する鍋"><button type="button" data-variant="packed" aria-pressed="false">4.80 MB版</button><button type="button" data-variant="original" aria-pressed="false">元版</button></div>
+<div id="frame"><canvas id="view" aria-label="とらふぐ鍋セットの3D表示"></canvas></div>
+<div class="row" role="group" aria-label="見る角度"><button type="button" data-pose="front">正面</button><button type="button" data-pose="diagonal">斜め</button><button type="button" data-pose="side">横</button></div>
+<small>指1本で回転、指2本で拡大・縮小できます。</small>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</section></main>
+<script type="module">
+const openButton=document.querySelector('#open-view'), panel=document.querySelector('#panel'), status=document.querySelector('#status');
+async function openView(){
+    openButton.hidden=true;panel.hidden=false;status.textContent='3D表示を準備しています…';
+    try{const {start}=await import('./viewer.mjs');await start();}
+    catch(error){panel.hidden=true;openButton.hidden=false;status.dataset.state='error';status.textContent='3D表示を準備できませんでした。 '+error.message;}
+}
+openButton.addEventListener('click',openView);
+if(new URLSearchParams(location.search).has('view')) openView();
+</script></body></html>
