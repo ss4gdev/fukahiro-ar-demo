@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ed"><title>深廣｜鍋セットのWebAR比較</title>
+<style>
+:root{color-scheme:light;--ink:#1c352c;--muted:#4b6158;--line:#bbc8bf;--paper:#f5f3ed;--green:#245544;font-family:-apple-system,BlinkMacSystemFont,"Yu Gothic UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{width:min(840px,100%);margin:auto;padding:clamp(20px,5vw,54px) clamp(16px,4vw,40px) 60px}p{line-height:1.65}h1{font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.35;margin:.3rem 0 0}h2{font-size:1.15rem;margin:1.55rem 0 .65rem}.byline{color:var(--muted);margin:0;font-size:.9rem}.modes,.conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}label{font-size:.9rem}select{font:inherit;color:var(--ink);border:1px solid var(--line);background:white;border-radius:.4rem;padding:.5rem .35rem;width:100%;margin-top:.2rem;min-height:44px}.modes a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.6rem;color:white;background:var(--green);font-weight:600;border-radius:.55rem;text-decoration:none}.modes small{font:inherit;font-size:.85rem;opacity:.85}a{color:var(--green)}a:hover{text-decoration:underline}button{padding:.55rem .8rem;border-radius:.45rem;border:1px solid var(--line);color:var(--ink);background:#fff;font:inherit;min-height:44px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #9c641a;outline-offset:2px}.guide{margin:.8rem 0 1.25rem}.scroller{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;text-align:left}th,td{padding:.55rem .45rem;border-bottom:1px solid var(--line)}thead th{white-space:nowrap}th[scope=row]{white-space:nowrap}caption{text-align:left;font-size:.92rem;color:var(--muted);padding:.3rem 0}details{margin:1rem 0;line-height:1.6}summary{cursor:pointer;font-weight:600}.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.note{font-size:.9rem;color:var(--muted)}#status{min-height:1.3em}#recent{list-style:none;padding:0}#recent li{padding:.45rem 0;border-bottom:1px solid var(--line)}@media(max-width:580px){.modes{grid-template-columns:1fr}.modes a{justify-content:space-between;padding:.65rem 1rem}.conditions{grid-template-columns:1fr 1fr}.conditions label:last-child{grid-column:1/-1}table{font-size:.8rem}}
+</style></head><body><main>
+<p class="byline">深廣 · iPhone実機比較 · v062／v063／v064</p><h1>とらふぐ鍋セットを机に置く</h1>
+<p>v061を基に、実寸の決め方と机面の見つけ方を比較します。全方式で同じ4.80 MBの鍋を使います。皿の直径は25 cmです。</p>
+<h2>試す条件</h2><div class="conditions">
+<label>机の模様<select id="desk"></select></label><label>モデルのキャッシュ<select id="load"></select></label><label>カメラ・動きの許可<select id="permission"></select></label></div>
+<div class="guide"><p class="note">初めてこの鍋を読み込む場合は「初回」を選んでください。3方式でモデルを共用するため、次の方式では「読み込み済み」を選べます。判断がつかなければ「未指定」で記録できます。</p></div>
+<nav class="modes" aria-label="検証する方式">
+<a id="open-v062" href="./v062.html">① 短い動きで実寸を推定 <small>v062</small></a>
+<a id="open-v063" href="./v063.html">② 同じ木目で机面を検出 <small>v063</small></a>
+<a id="open-v064" href="./v064.html">①＋② 実寸と机面を改善 <small>v064</small></a>
+</nav>
+<p><a id="reference" href="../20261130-brush-packed-apps-v063/v061.html">同じ鍋で基準のv061を試す</a> · <a href="../20261130-brush-packed-apps-v063/">以前のv041・v057・v061の比較</a></p>
+<p class="guide">「ARを開始」を押し、「ここに置く」が点いたらタップします。配置後に定規で皿の外幅を測り、iPhoneを横に30 cm動かして鍋が机の上で何cmずれたかを確認します。「終了」後に実測値を記録してください。</p>
+<h2>このiPhoneの測定結果</h2>
+<div class="scroller"><table><caption>選んだ条件で、方式ごとの直近10回を集計します。</caption>
+<thead><tr><th>方式</th><th>配置・描画／試行</th><th>最速</th><th>10回の最遅</th><th>皿幅の範囲</th><th>最大ずれ</th><th>判定</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="note">速さは「ARを開始」から「ここに置く」が使えるまで。10回すべて2.00秒未満、皿幅23.75〜26.25 cm、横移動後のずれ3 cm以内で合格です。鍋の消失や再配置も記録します。初回の許可操作を含む試行は別集計です。</p>
+<details><summary>試行別の秒数と止まった段階</summary><ul id="recent"></ul></details>
+<div class="actions"><button id="export">比較結果をJSONで保存</button><button id="import">各回の測定票を読み込む</button><input id="files" type="file" accept=".json,application/json" multiple hidden></div>
+<span id="status" role="status"></span>
+<p><a href="../20261130-brush-ply-gzip-v062/?view=packed#compare">元のPLYと4.80 MB版の見た目を比べる</a></p>
+<script type="module" src="./review.mjs"></script></main></body></html>
