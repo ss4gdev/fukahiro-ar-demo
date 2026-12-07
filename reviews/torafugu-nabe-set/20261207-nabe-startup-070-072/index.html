@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c32"><title>深廣｜とらふぐ鍋セットのAR実機比較</title>
+<style>
+*{box-sizing:border-box}html{background:#f5f1e8;color:#18372e;font:16px/1.6 system-ui,sans-serif}body{max-width:40rem;margin:0 auto;padding:2rem 1.2rem 3rem}h1{font:600 clamp(1.65rem,6vw,2.5rem)/1.35 system-ui,sans-serif;margin:.2rem 0 1rem}h2{font-size:1.2rem;margin:1.7rem 0 .6rem}p{margin:.55rem 0}a{color:#215846}nav{display:grid;gap:.55rem;margin:1rem 0}nav a{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;background:#fff;border:1px solid #a8bcaf;border-radius:.5rem;text-decoration:none;color:#163e31;font-weight:650}nav a:last-child{background:#204e3d;color:#fff}nav b{font-variant-numeric:tabular-nums}label{display:block;margin:.6rem 0}select,input{font:inherit;padding:.36rem;max-width:100%}input[type=text]{width:14rem}details{margin:1rem 0}summary{font-weight:600;cursor:pointer}small{display:block}#result{white-space:pre-line}footer{margin:2rem 0}
+</style></head><body><main><small>深廣　とらふぐ鍋セット</small><h1>机に鍋を置いて比べる</h1>
+<p>iPhoneのSafariで版を開き、置く場所に向けたまま端末を少し横へ動かして戻します。「ここに置く」が点いたら1回タップします。</p>
+<h2>今回の測定条件</h2>
+<label>机の模様 <select id="desk"><option value="weak">薄い木目</option><option value="ordinary">普通の木目</option><option value="busy">細かく不規則な模様</option><option value="repetitive">繰り返し模様</option><option value="blank">無地</option></select></label>
+<label>机の呼び名 <input type="text" id="table" maxlength="40" value="机A"></label><label>明るさ <input type="text" id="light" maxlength="40" value="通常"></label>
+<label>PLYの読み込み <select id="load"><option value="warm">キャッシュ利用可</option><option value="cold">毎回再取得</option></select></label>
+<nav aria-label="ARの版"><a data-version="v064" href="v064.html"><b>v064</b> 基準版</a><a data-version="v070" href="v070.html"><b>v070</b> 最初の横移動で実寸を推定</a><a data-version="v071" href="v071.html"><b>v071</b> 起動直後から木目を追跡</a><a data-version="v072" href="v072.html"><b>v072</b> 両方を併用</a></nav>
+<details open><summary>測り方</summary><p>同じ端末・机・明るさ・読み込み条件で、4版を順に各1回ずつ、計10周します。外出先では新しい机に名前をつけ、v064から一緒に測れます。キャッシュを利用する比較は、最初に1回鍋を読み込んでから始めます。</p><p>鍋を置いた後、定規を皿の縁と同じ奥行きに当てて外幅を測ります。iPhoneを横に30 cm動かし、机の上の同じ目印から鍋が最大で何cmずれたかと、向きを変えたときの消失・置き直しを確認します。</p><p>「終了」後に幅・ずれ・角度の結果を入力し、「この1回の測定票を保存」を押してください。配置できなかった回も「終了」から保存できます。カメラ許可にかかった時間と実際のPLY転送量は測定票に記録されます。</p></details>
+<details><summary>保存した10回分の判定</summary><p>同じiPhoneで保存したJSONを選ぶと、このブラウザー内で条件ごとに集計します。</p><input type="file" id="input" accept=".json,application/json" multiple><p id="result" role="status"></p></details>
+<footer><a href="../20261207-nabe-colmap-18dec-compare-v064/view.html">採用モデルを3Dで見る</a> · <a href="../20261130-brush-packed-apps-v063/v041.html">v041 従来方式</a> · <a href="../20261130-brush-packed-apps-v063/v057.html">v057</a></footer></main>
+<script type="module" src="./review.mjs"></script></body></html>
