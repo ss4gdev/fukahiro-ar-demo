@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><title>深廣｜料理のAR</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="menu">
+    <header><span class="brand">深廣</span><span>料理のAR</span></header>
+    <h1>料理を選ぶ</h1>
+    <p class="intro">料理を選び、テーブルの同じQRにもう一度かざしてください。</p>
+    <div class="dishes">
+      <button class="dish" data-dish="nabe"><img src="./nabe.webp" alt="" width="160" height="116"><span>とらふぐ鍋セット</span><i aria-hidden="true">›</i></button>
+      <button class="dish" data-dish="tessa"><img src="./tessa.webp" alt="" width="160" height="116"><span>とらふぐてっさ<small>湯引き</small></span><i aria-hidden="true">›</i></button>
+    </div>
+    <details id="settings"><summary>確認用QR・サイズ設定</summary>
+      <p><a href="./marker.pdf" target="_blank" rel="noopener">印刷用QR（A4・100%）</a>　<a href="./marker.png" target="_blank" rel="noopener">画面にQRを表示</a></p>
+      <label for="side">QRの黒い部分の外幅</label>
+      <div class="measure"><input id="side" type="number" inputmode="decimal" min="2" max="50" step="any" value="10" required><span>cm</span></div>
+      <p>印刷時は10 cmです。別画面で試すときは、黒い部分の外幅を測って入力してください。</p>
+    </details>
+  </main>
+  <section id="ar" aria-label="料理のAR表示" hidden>
+    <div id="camera-area"></div>
+    <div class="ar-top"><button id="back">‹ 商品を変更</button><span id="dish-name"></span></div>
+    <div id="ar-message"><span id="status" role="status" aria-live="polite"></span><button id="retry" hidden>もう一度試す</button></div>
+  </section>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
