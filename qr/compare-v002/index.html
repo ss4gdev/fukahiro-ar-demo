@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><title>深廣｜QRの揺れを計測</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="setup" class="paper">
+    <header><strong>深廣</strong><span>実機計測 v002</span></header>
+    <h1>QRの揺れを計測</h1>
+    <p>1回の撮影で、自動切替・SDK・四隅の3方式を同時に記録します。印刷した共通QRを机に置いてください。</p>
+    <form id="setup-form">
+      <fieldset><legend>料理</legend><div class="dishes">
+        <label><input type="radio" name="dish" value="nabe" checked><img src="../nabe.webp" alt=""><span>とらふぐ鍋セット</span></label>
+        <label><input type="radio" name="dish" value="tessa"><img src="../tessa.webp" alt=""><span>てっさ 湯引き</span></label>
+      </div></fieldset>
+      <div class="fields">
+        <label>iPhoneの機種<input id="model" placeholder="例　iPhone 15 Pro" maxlength="80"></label>
+        <label>iOSのバージョン<input id="os" placeholder="例　18.6" maxlength="40"></label>
+      </div>
+      <label>QRの黒い部分の実測幅（cm）<input id="width" type="number" inputmode="decimal" step="any" min="2" max="50" placeholder="未入力時は設計値10 cmで表示"></label>
+      <button id="open-camera" class="primary">カメラを開く</button>
+    </form>
+    <p id="setup-message" role="status"></p>
+    <section id="history" hidden><h2>この端末の計測記録</h2><div id="past"></div></section>
+    <footer><a href="../marker.pdf">印刷用QR（A4・100%）</a><a href="../">料理一覧に戻る</a></footer>
+  </main>
+
+  <section id="live" aria-label="カメラと計測" hidden>
+    <div id="camera-area"></div><canvas id="outlines" aria-hidden="true"></canvas>
+    <div class="top panel"><div class="bar"><strong id="dish-name"></strong><button id="close-live" type="button">閉じる</button></div>
+      <div role="group" aria-label="料理を表示する方式" class="mode-buttons">
+        <button type="button" data-mode="auto" aria-pressed="true">自動切替</button>
+        <button type="button" data-mode="sdk" aria-pressed="false">SDK</button>
+        <button type="button" data-mode="corners" aria-pressed="false">四隅</button>
+      </div>
+      <label class="overlay-toggle"><input id="show-outlines" type="checkbox" checked>3方式の皿の輪郭を重ねる</label> <small id="presence"></small>
+    </div>
+    <div class="bottom panel"><div class="bar"><strong id="stage-title" role="status">準備中</strong><span id="remaining"></span></div>
+      <p id="guide">カメラの使用を許可してください。</p>
+      <div class="actions"><button id="start" class="primary" type="button" disabled>32秒の計測を開始</button><button id="mark" type="button" hidden>今がたついた</button><button id="finish" type="button" hidden>途中で終了</button></div>
+    </div>
+  </section>
+
+  <main id="result" class="paper" hidden>
+    <header><strong>深廣</strong><span>計測結果 v002</span></header>
+    <h1 id="result-title">計測結果</h1><p id="result-info"></p>
+    <div class="table-wrap"><table><caption>正面静止中の揺れ（画素）</caption><thead><tr><th>方式</th><th>中心</th><th>縁の最大</th><th>表示率</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    <p class="small">QRを基準に、各点の通常位置からの振れを95パーセンタイルで示します。「—」は比較できるフレームが足りない項目です。</p>
+    <fieldset><legend>定規と目視の記録（任意）</legend><div id="mode-notes"></div>
+      <label>全体の所見<textarea id="notes" rows="2" maxlength="1500" placeholder="揺れた場面、斜めから見た皿底、再表示後の中心など"></textarea></label>
+    </fieldset>
+    <div class="actions"><button id="download" class="primary" type="button">JSONを保存</button><button id="share" type="button" hidden>JSONを共有</button></div>
+    <p class="small" id="save-message" role="status"></p>
+    <button id="again" type="button">料理の選択に戻る</button>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
