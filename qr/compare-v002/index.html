@@ -7,7 +7,7 @@
 </head>
 <body>
   <main id="setup" class="paper">
-    <header><strong>深廣</strong><span>実機計測 v002</span></header>
+    <header><strong>深廣</strong><span>実機計測 v002.1</span></header>
     <h1>QRの揺れを計測</h1>
     <p>1回の撮影で、自動切替・SDK・四隅の3方式を同時に記録します。印刷した共通QRを机に置いてください。</p>
     <form id="setup-form">
@@ -20,7 +20,7 @@
         <label>iOSのバージョン<input id="os" placeholder="例　18.6" maxlength="40"></label>
       </div>
       <label>QRの黒い部分の実測幅（cm）<input id="width" type="number" inputmode="decimal" step="any" min="2" max="50" placeholder="未入力時は設計値10 cmで表示"></label>
-      <button id="open-camera" class="primary">カメラを開く</button>
+      <button id="open-camera" class="primary" disabled>カメラを開く</button>
     </form>
     <p id="setup-message" role="status"></p>
     <section id="history" hidden><h2>この端末の計測記録</h2><div id="past"></div></section>
@@ -44,7 +44,7 @@
   </section>
 
   <main id="result" class="paper" hidden>
-    <header><strong>深廣</strong><span>計測結果 v002</span></header>
+    <header><strong>深廣</strong><span id="result-build">計測結果</span></header>
     <h1 id="result-title">計測結果</h1><p id="result-info"></p>
     <div class="table-wrap"><table><caption>正面静止中の揺れ（画素）</caption><thead><tr><th>方式</th><th>中心</th><th>縁の最大</th><th>表示率</th></tr></thead><tbody id="metrics"></tbody></table></div>
     <p class="small">QRを基準に、各点の通常位置からの振れを95パーセンタイルで示します。「—」は比較できるフレームが足りない項目です。</p>
@@ -55,6 +55,6 @@
     <p class="small" id="save-message" role="status"></p>
     <button id="again" type="button">料理の選択に戻る</button>
   </main>
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?rev=2"></script>
 </body>
 </html>

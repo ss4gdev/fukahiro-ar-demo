@@ -16,10 +16,11 @@ function show(id) {
 }
 function say(id, value) {if(el(id).textContent!==value) el(id).textContent=value;}
 const detectedOS=navigator.userAgent.match(/(?:iPhone OS|CPU OS) ([\d_]+)/)?.[1].replaceAll('_','.') || '';
-el('os').value=detectedOS;
+if (!el('os').value) el('os').value=detectedOS;
 try {
     const saved=JSON.parse(localStorage.getItem('fukahiro-qr-test-device') || '{}');
-    el('model').value=saved.model || '';el('width').value=saved.width || '';
+    if (!el('model').value && saved.model) el('model').value=saved.model;
+    if (!el('width').value && saved.width) el('width').value=saved.width;
 } catch {}
 
 function drawOutlines(s, w, h) {
@@ -68,7 +69,7 @@ function guide(s) {
 function begin() {
     const s=live;
     if(!s?.ready || s.trial) return;
-    const metadata={dish:s.dish,dishName:dishes[s.dish],marker:{url:s.targetUrl,blackWidthMeasuredCm:s.measured,
+    const metadata={build:'v002.1',dish:s.dish,dishName:dishes[s.dish],marker:{url:s.targetUrl,blackWidthMeasuredCm:s.measured,
         blackWidthUsedCm:s.side,plateReferenceCm:25},device:{model:s.model || null,os:s.os || null,osFromUserAgent:detectedOS || null,
         userAgent:navigator.userAgent,devicePixelRatio:window.devicePixelRatio,camera:s.tracker.state.cameraSettings},
         screenAtStartPx:[s.canvas.clientWidth,s.canvas.clientHeight]};
@@ -168,6 +169,7 @@ function editNotes() {
 }
 function showResult(trial, message='端末に保存された計測記録です。') {
     currentResult=trial;show('result');
+    say('result-build','計測結果 '+(trial.build || 'v002'));
     say('result-title',dishes[trial.dish]+'の計測');
     const duration=Math.max(0,(trial.endedMs-trial.startedMs)/1000);
     const status=trial.status==='completed' ? '完了' : '途中までの記録';
@@ -221,6 +223,7 @@ el('share').onclick=async()=>{
     catch(error){if(error.name!=='AbortError') say('save-message','「JSONを保存」からファイルを取得してください。');}
 };
 el('setup-form').addEventListener('submit',openCamera);
+el('open-camera').disabled=false;
 el('start').onclick=begin;
 el('close-live').onclick=()=>{if(live) end(live,'stopped');};
 el('finish').onclick=()=>{if(live) end(live,'stopped');};
