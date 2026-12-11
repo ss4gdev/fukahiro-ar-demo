@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><title>深廣｜印刷QRの4方式比較</title>
+  <link rel="stylesheet" href="../compare-v002/style.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="setup" class="paper">
+    <header><strong>深廣</strong><span>実機計測 v003</span></header>
+    <h1>印刷QRの4方式比較</h1><p>同じ紙を机に置き、料理と方式を選んでください。1回の計測は32秒です。</p>
+    <form id="form">
+      <fieldset><legend>料理</legend><div class="dishes">
+        <label><input type="radio" name="dish" value="nabe" checked><img src="../nabe.webp" alt=""><span>とらふぐ鍋セット</span></label>
+        <label><input type="radio" name="dish" value="tessa"><img src="../tessa.webp" alt=""><span>てっさ 湯引き</span></label>
+      </div></fieldset>
+      <label for="method">追跡方式</label><select id="method">
+        <option value="sdk">WebAR-Studio SDKのイベントで直接表示</option>
+        <option value="zxing">zxing-wasmでQRの四隅を検出</option>
+        <option value="opencv">OpenCV.jsでQR内部の特徴点を追跡</option>
+        <option value="image">8th WallでQR画像を追跡</option>
+      </select>
+      <div class="fields">
+        <label>iPhoneの機種<input id="model" maxlength="80" placeholder="例　iPhone 15 Pro"></label>
+        <label>iOSのバージョン<input id="os" maxlength="40" placeholder="例　18.6"></label>
+      </div>
+      <label>印刷したQRの黒い部分の幅（cm）<input id="width" type="number" step="any" min="2" max="50" inputmode="decimal" placeholder="空欄時は設計値10 cmで表示"></label>
+      <button id="open" class="primary" disabled>カメラを開く</button>
+    </form>
+    <section id="history" hidden><h2>この端末の記録</h2><div id="past"></div></section>
+    <footer><a href="../marker.pdf">印刷用QR（A4・100%）</a><a href="../">料理一覧</a></footer>
+  </main>
+  <section id="live" hidden>
+    <div id="camera-area"></div>
+    <div class="top panel"><div class="bar"><strong id="which"></strong><span id="presence" role="status"></span></div></div>
+    <div class="bottom panel">
+      <div class="bar"><strong id="stage" role="status"></strong><span id="remaining"></span></div><p id="guide"></p>
+      <div class="actions"><button id="start" class="primary" disabled>32秒の計測を開始</button><button id="jitter" hidden>今がたついた</button>
+        <button id="returned" hidden>QRを戻した</button><button id="finish">途中で終了</button></div>
+    </div>
+  </section>
+  <main id="result" class="paper" hidden>
+    <header><strong>深廣</strong><span>実機計測 v003</span></header>
+    <h1 id="result-title">計測結果</h1><p id="outcome"></p><p id="error" role="status"></p>
+    <label>定規で見た外皿の幅（cm・基準25 cm）<input id="plate" type="number" min="0.1" step="any" inputmode="decimal"></label>
+    <label>本人の所見<textarea id="notes" rows="3" placeholder="静止時の揺れ、接地、移動後の中心、QRを戻した後の表示など"></textarea></label>
+    <div class="actions"><button id="download" class="primary">JSONを保存</button><button id="share" hidden>JSONを共有</button><button id="again">方式・商品を選び直す</button></div><p id="saved" role="status"></p>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
