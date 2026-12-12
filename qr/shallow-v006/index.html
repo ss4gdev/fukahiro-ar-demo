@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><title>深廣｜鍋の浅い角度での追跡試験</title>
+  <link rel="stylesheet" href="../compare-v002/style.css"><link rel="stylesheet" href="../compare-v003/style.css">
+  <style>select{min-height:44px;width:100%;margin:4px 0 12px;font:inherit}.actions+#symptoms{margin-top:4px}</style>
+</head>
+<body>
+  <main id="setup" class="paper">
+    <header><strong>深廣</strong><span>8th Wall · v006</span></header>
+    <h1>鍋の浅い角度での追跡試験</h1><p>32秒で、紙を正面と斜めから1回ずつ隠して戻します。</p>
+    <form id="form">
+      <fieldset><legend>料理</legend><div class="dishes">
+        <label><input type="radio" name="dish" value="nabe" checked><img src="../nabe.webp" alt=""><span>とらふぐ鍋セット</span></label>
+        <label><input type="radio" name="dish" value="tessa"><img src="../tessa.webp" alt=""><span>てっさ 湯引き</span></label>
+      </div></fieldset>
+      <label for="method">比較版</label><select id="method">
+        <option value="base">基準　v005-C</option>
+        <option value="A">A　横移動中の追従</option>
+        <option value="B">B　遮蔽後の再探索</option>
+        <option value="C" selected>C　横移動と遮蔽後の復帰</option>
+      </select>
+      <div class="fields">
+        <label>モデル読み込み<select id="load"><option value="cold">毎回再取得</option><option value="warm">キャッシュを使う</option></select></label>
+        <label>机面からの角度<select id="angle"><option value="20/20">横移動・復帰とも約20度</option><option value="10/10">横移動・復帰とも約10度</option><option value="20/10">横移動は約20度、復帰は約10度</option></select></label></div>
+      <div class="fields">
+        <label>iPhoneの機種<input id="model" maxlength="80" value="iPhone 13 Pro" required></label>
+        <label>iOSのバージョン<input id="os" maxlength="40" value="27.2.1" required></label>
+      </div>
+      <label>印刷したQRの黒い部分の幅（cm）<input id="width" type="number" step="any" min="2" max="50" inputmode="decimal" value="9.6" required></label>
+      <button id="open" class="primary" disabled>カメラを開く</button>
+    </form>
+    <section id="history" hidden><h2>この端末の記録</h2><div id="past"></div></section>
+    <footer><a href="../marker.pdf">印刷用QR（A4・100%）</a></footer>
+  </main>
+  <section id="live" hidden>
+    <div id="camera-area"></div>
+    <div class="top panel"><div class="bar"><strong id="which"></strong><span id="presence" role="status"></span></div></div>
+    <div class="bottom panel">
+      <div class="bar"><strong id="stage" role="status"></strong><span id="remaining"></span></div><p id="guide"></p>
+      <div class="actions"><button id="start" class="primary" disabled>32秒の計測を開始</button><button id="jitter" hidden>今がたついた</button>
+        <button id="returned" hidden>QRを戻した</button><button id="finish">途中で終了</button></div>
+      <div class="actions" id="symptoms" hidden><button id="float" data-label="浮いた">浮いた</button><button id="sink" data-label="沈んだ">沈んだ</button><button id="disappear" data-label="消えた">消えた</button></div>
+    </div>
+  </section>
+  <main id="result" class="paper" hidden>
+    <header><strong>深廣</strong><span>8th Wall · v006</span></header>
+    <h1 id="result-title">計測結果</h1><p id="outcome"></p><p id="front-result"></p><p id="oblique-result"></p><p id="error" role="status"></p>
+    <label>定規で見た外皿の幅（cm・基準25 cm）<input id="plate" type="number" min="0.1" step="any" inputmode="decimal"></label>
+    <div class="fields"><label>横30 cm移動でのずれ（cm）<input id="drift" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>斜めから見た皿底<select id="contact"><option value="">未測定</option><option value="touching">接地</option><option value="floating">浮いた</option><option value="sinking">沈んだ</option></select></label></div>
+    <label>本人の所見<textarea id="notes" rows="3" placeholder="静止時の揺れ、接地、移動後の中心、QRを戻した後の表示など"></textarea></label>
+    <div class="actions"><button id="download" class="primary">JSONを保存</button><button id="share" hidden>JSONを共有</button><button id="again">版・商品を選び直す</button><button id="retry">この試行を再試行する</button></div><p id="saved" role="status"></p>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
