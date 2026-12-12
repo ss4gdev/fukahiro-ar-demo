@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深廣｜とらふぐ鍋セット｜机BのWebAR比較・自由記述</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#172f28;font:17px/1.65 system-ui,sans-serif}
+main{max-width:37rem;margin:0 auto;padding:2rem 1.2rem}header{margin-bottom:1.6rem}header p{margin:.2rem 0}
+h1{font-size:clamp(1.55rem,6vw,2rem);line-height:1.28;margin:.5rem 0}
+nav{display:grid;gap:.6rem}a{display:block;background:white;border:1px solid #c2d0c6;color:#174937;border-radius:.6rem;padding:.65rem .85rem;text-decoration:none}
+a:focus-visible{outline:3px solid #98682e}a span{display:block;font-size:.9rem;color:#344d43}
+</style><main><header><p>深廣</p><h1>とらふぐ鍋セットのWebAR比較</h1><p id="conditions">机B · 濃い木目 · 通常の照明 · 毎回再取得</p></header>
+<nav aria-label="検証する版">
+<a href="./v097.html">v097　基準版</a>
+<a href="./v098.html">v098　A 低い角度での接地</a>
+<a href="./v099.html">v099　B 鍋の表示時間</a>
+<a href="./v100.html">v100　C 接地と鍋の表示時間</a>
+</nav><p>鍋を置いてゆっくり横へ動いた後、同じ木目を映しながら左右に速く往復してください。見えた症状のボタンを押し、終了後に気づいたことを文章で残せます。斜め上から反対側へ一周し、横から皿底を確認してください。消えたら「置き直す」を押して再配置できます。</p></main>
+<script type="module">
+const query=new URL(location.href).searchParams;
+const settings={desk:'ordinary',table:'机B',light:'通常',load:'cold'};
+for(const name of Object.keys(settings)) if(query.get(name))settings[name]=query.get(name);
+const deskNames={ordinary:'普通〜濃い木目',weak:'薄い木目',busy:'細かく不規則な模様',repetitive:'繰り返し模様',blank:'無地',unspecified:'未指定'};
+document.querySelector('#conditions').textContent=[settings.table,deskNames[settings.desk]||settings.desk,settings.light,settings.load==='cold'?'毎回再取得':'キャッシュ利用可'].join(' · ');
+for(const link of document.querySelectorAll('nav a')){
+    const dest=new URL(link.href);for(const [k,v] of Object.entries(settings))dest.searchParams.set(k,v);link.href=dest.href;
+}
+</script></html>
