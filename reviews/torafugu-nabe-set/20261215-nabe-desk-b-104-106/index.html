@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深廣｜とらふぐ鍋セットの安定性比較</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f7f6f2;color:#172f28;font:17px/1.65 system-ui,sans-serif}
+main {max-width:37rem;margin:0 auto;padding:2rem 1.2rem}
+header {margin-bottom:1.4rem}
+header p {margin:.2rem 0}
+h1 {font-size:clamp(1.55rem,6vw,2rem);line-height:1.28;margin:.5rem 0}
+#conditions {font-size:.9rem;color:#344d43}
+nav {display:grid;gap:.6rem}
+a {display:block;background:white;border:1px solid #c2d0c6;color:#174937;border-radius:.6rem;padding:.75rem .85rem;text-decoration:none}
+a:focus-visible {outline:3px solid #98682e}
+a:active {background:#dce9de}
+ol {padding-inline-start:1.35rem}
+li+li {margin-top:.45rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+    <p>深廣 · とらふぐ鍋セット</p>
+    <h1>鍋の安定性を比べる</h1>
+    <p id="conditions"></p>
+</header>
+<nav aria-label="検証する版">
+    <a href="./v102.html">v102　基準版</a>
+    <a href="./v104.html">v104　A 皿底の接地</a>
+    <a href="./v105.html">v105　B 大きさと位置</a>
+    <a href="./v106.html">v106　C 接地・大きさ・位置</a>
+</nav>
+<ol>
+    <li>皿の横に定規を置き、配置直後の外幅を測ります。</li>
+    <li>横から皿底に近づき、元の位置に戻って幅と接地を確認します。これを3回繰り返します。</li>
+    <li>変化に気づいたら、画面上の症状に合うボタンを押します。終了後に外幅と感想を記入し、測定票を保存してください。</li>
+</ol>
+</main>
+<script type="module">
+const query=new URL(location.href).searchParams;
+const settings={desk:'ordinary',table:'外出中1 黒めの木目調',light:'通常',load:'cold'};
+for(const name of Object.keys(settings)) if(query.get(name))settings[name]=query.get(name);
+const deskNames={ordinary:'普通〜濃い木目',weak:'薄い木目',busy:'細かく不規則な模様',repetitive:'繰り返し模様',blank:'無地',unspecified:'未指定'};
+document.querySelector('#conditions').textContent=[settings.table,deskNames[settings.desk]||settings.desk,settings.light,settings.load==='cold'?'毎回再取得':'キャッシュ利用可'].join(' · ');
+for(const link of document.querySelectorAll('nav a')){
+    const dest=new URL(link.href);for(const [k,v] of Object.entries(settings))dest.searchParams.set(k,v);link.href=dest.href;
+}
+</script>
+</body>
+</html>
