@@ -1,0 +1,29 @@
+body{background:#faf9f4;color:#143842;font:16px/1.75 system-ui,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+#menu{max-width:580px;padding:max(20px,env(safe-area-inset-top)) 22px 40px}
+#menu header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid #cdd8d4}
+#menu header a{font-weight:600;font-size:15px;text-decoration:none;padding-block:8px}
+#menu .brand{letter-spacing:.15em;margin:28px 0 8px;color:#a9422c;font-size:13px;font-weight:650}
+#menu h1{font:600 clamp(25px,6.8vw,36px)/1.4 'Yu Mincho','Hiragino Mincho ProN',serif;margin:0 0 10px;text-wrap:balance}
+#menu small, #dimensions, #menu header span{color:#4d666a;font-size:14px}
+#menu a{color:#10504e;text-underline-offset:4px}
+#menu .primary{background:#10504e;color:white;border:none;font-weight:650;width:100%;min-height:52px;border-radius:8px}
+#menu .primary:disabled{opacity:.5;cursor:wait}
+#menu .steps{list-style:none;margin:24px 0;padding:16px 0;border-block:1px solid #cdd8d4;counter-reset:step}
+.steps li{display:flex;gap:14px;counter-increment:step}
+.steps li+li{margin-top:12px}
+.steps li::before{content:counter(step,decimal-leading-zero);font-variant-numeric:tabular-nums;color:#a9422c;font-size:14px;font-weight:600;padding-top:2px}
+#menu #view-link{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid #10504e;border-radius:8px;font-weight:600;text-decoration:none;margin-top:12px}
+#menu .options{display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:14px;min-height:44px}
+#menu label{display:block;margin:8px 0}
+#menu :is(input,select,textarea){font:inherit;font-size:16px;max-width:100%;border:1px solid #aabab7;border-radius:6px;padding:8px;background:white}
+#menu #notice:empty{display:none}
+#menu fieldset{border:1px solid #cdd8d4}
+#menu #joint-results{white-space:pre-line}
+#menu #trace-info{display:block}
+body:not(.review) :is(#settings,#symptoms,#wood-actions,#contact-step,.distance,#joint-results){display:none!important}
+#tools #size-state{order:0}
+#tools #end{order:1}
+#ar #adjust :is(#turn-left,#turn-right){font-size:26px}
+#ar #view-if-stuck:not([hidden]){display:inline-block;margin-top:8px}
+#ar #switcher{display:none!important}
+@media(min-width:680px){#menu{padding-top:46px}.steps li{font-size:17px}}
