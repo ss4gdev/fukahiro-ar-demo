@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><title>深廣｜低い角度での安定性 v010</title>
+  <link rel="stylesheet" href="../compare-v002/style.css"><link rel="stylesheet" href="../compare-v003/style.css">
+  <style>select{min-height:44px;width:100%;margin:4px 0 12px;font:inherit}.actions+#symptoms{margin-top:4px}#symptoms{display:flex;gap:4px;flex-wrap:wrap}#symptoms[hidden]{display:none}#symptoms button{font-size:14px;flex:1 1 auto;padding:8px 5px;min-height:44px}#returned.due{background:#ffe4a0;color:#35240b;border-color:#dfa337}#returned.done{background:#d5f4e4;color:#195139}#height{margin-top:0}#setup h1{font-size:clamp(22px,5.8vw,30px)}#which{line-height:1.3}</style>
+</head>
+<body>
+  <main id="setup" class="paper">
+    <header><strong>深廣</strong><span>8th Wall · v010</span></header>
+    <h1>低い角度での安定性</h1><p>先にレンズの高さを合わせます。鍋やてっさが出ていなくても計測を始められます。手動コースでは「QRを戻す」の案内を待ち、QR全体が映った瞬間に「QRを戻した」を押します。</p>
+    <form id="form">
+      <fieldset><legend>料理</legend><div class="dishes">
+        <label><input type="radio" name="dish" value="nabe" checked><img src="../nabe.webp" alt=""><span>とらふぐ鍋セット</span></label>
+        <label><input type="radio" name="dish" value="tessa"><img src="../tessa.webp" alt=""><span>てっさ 湯引き</span></label>
+      </div></fieldset>
+      <label for="method">比較版</label><select id="method">
+        <option value="base">基準　v009-C</option>
+        <option value="A">A　低い角度で探し直す</option>
+        <option value="B">B　復帰後の表示を保つ</option>
+        <option value="C" selected>C　両方の対策</option>
+      </select>
+      <div class="fields">
+        <label>モデル読み込み<select id="load"><option value="cold">毎回再取得</option><option value="warm">キャッシュを使う</option></select></label>
+        <label>机面からの角度<select id="angle"><option value="5/5">5度</option><option value="7.5/7.5">7.5度</option><option value="10/10" selected>10度</option><option value="20/20">横移動・復帰とも約20度</option><option value="20/10">横移動は約20度、復帰は約10度</option></select></label></div>
+      <div class="fields">
+        <label>機種<input id="model" maxlength="80" value="iPhone 13 Pro" required></label>
+        <label>OSのバージョン<input id="os" maxlength="40" value="27.2.1" required></label>
+      </div>
+      <div class="fields">
+        <label>レンズからQR中心まで（cm）<input id="distance" type="number" min="10" max="300" step="any" inputmode="decimal" value="50" required></label>
+        <label>動き<select id="protocol"><option value="low">低い角度から開始・急な往復</option><option value="normal">真上から開始・通常移動</option><option value="out">低い角度から開始・画角外へ</option></select></label>
+      </div><p id="height"></p>
+      <label>横移動中のQRの位置<select id="path"><option value="center">画面の中央に保つ</option><option value="pan">画面内を左右に横切らせる</option><option value="free">指定しない</option></select></label>
+      <label>印刷したQRの黒い部分の幅（cm）<input id="width" type="number" step="any" min="2" max="50" inputmode="decimal" value="9.6" required></label>
+      <label>計測コース<select id="minutes"><option value="0">動きと復帰</option><option value="5">5分　連続表示</option><option value="10">10分　連続表示</option></select></label>
+      <label id="timing-field">復帰の測り方<select id="timing"><option value="manual">手動　QRを戻すまで待つ</option><option value="auto">自動　32秒の固定コース</option></select></label>
+      <button id="open" class="primary" disabled>カメラを開く</button>
+    </form>
+    <section id="history" hidden><h2>この端末の記録</h2><div id="past"></div></section>
+    <footer><a href="../marker.pdf">印刷用QR（A4・100%）</a></footer>
+  </main>
+  <section id="live" hidden>
+    <div id="camera-area"></div>
+    <div class="top panel"><div class="bar"><strong id="which"></strong><span id="presence" role="status"></span></div></div>
+    <div class="bottom panel">
+      <div class="bar"><strong id="stage" role="status"></strong><span id="remaining"></span></div><p id="guide"></p>
+      <div class="actions"><button id="start" class="primary" disabled>32秒の計測を開始</button><button id="jitter" hidden>今がたついた</button>
+        <button id="returned" hidden>QRを戻した</button><button id="finish">途中で終了</button></div>
+      <div class="actions" id="symptoms" hidden><button id="flipped" data-label="反転した">反転した</button><button id="tilted" data-label="傾いた">傾いた</button><button id="float" data-label="浮いた">浮いた</button><button id="sink" data-label="沈んだ">沈んだ</button><button id="disappear" data-label="消えた">消えた</button></div>
+    </div>
+  </section>
+  <main id="result" class="paper" hidden>
+    <header><strong>深廣</strong><span>8th Wall · v010</span></header>
+    <h1 id="result-title">計測結果</h1><p id="outcome"></p><p id="front-result"></p><p id="oblique-result"></p><p id="performance-result"></p><p id="error" role="status"></p>
+    <label>定規で見た外皿の幅（cm・基準25 cm）<input id="plate" type="number" min="0.1" step="any" inputmode="decimal"></label>
+    <div class="fields"><label>横30 cm移動でのずれ（cm）<input id="drift" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>斜めから見た皿底<select id="contact"><option value="">未測定</option><option value="touching">接地</option><option value="floating">浮いた</option><option value="sinking">沈んだ</option></select></label></div>
+    <p>集計票には負荷と試行IDが入ります。消失やずれの調査には同じIDの原票も残してください。</p>
+    <label>本人の所見<textarea id="notes" rows="3" placeholder="静止時の揺れ、接地、移動後の中心、QRを戻した後の表示など"></textarea></label>
+    <div class="actions"><button id="download" class="primary">原票JSONを保存</button><button id="compact">集計JSONを保存</button><button id="share" hidden>JSONを共有</button><button id="again">版・商品を選び直す</button><button id="retry">この試行を再試行する</button></div><p id="saved" role="status"></p>
+  </main>
+  <script type="importmap">{"imports":{"../../reviews/torafugu-nabe-set/20261117-splatfacto-camera-color-v001/playcanvas.mjs":"./engine.mjs"}}</script>
+  <link rel="modulepreload" href="./report.mjs"><link rel="modulepreload" href="./transfer.mjs"><link rel="modulepreload" href="./cadence.mjs">
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
