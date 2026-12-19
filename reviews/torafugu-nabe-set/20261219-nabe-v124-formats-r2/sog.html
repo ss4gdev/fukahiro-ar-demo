@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深廣｜C　SOG v3　2.84 MB｜WebAR v124-C</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203c32;font:16px/1.66 -apple-system,BlinkMacSystemFont,"Yu Gothic",sans-serif}main{max-width:550px;margin:auto;padding:28px 21px 36px}.brand,small{font-size:13px;color:#506b5e}h1{font-size:clamp(25px,6vw,34px);margin:3px 0 12px}h2{font-size:20px;margin:3px 0}section{background:#fffdf8;border:1px solid #c7d2c9;border-radius:12px;margin:18px 0;padding:14px 17px}p{margin:8px 0 14px}a{color:#215b49}button,input{font:inherit;border:1px solid #809d8e;border-radius:8px;min-height:44px;padding:8px 13px}button{background:white;color:#214e3d;cursor:pointer}.primary{background:#25583f;color:white}section button,input{width:100%;margin:5px 0}small,label{font-size:13px}details{margin:15px 0}#history{white-space:pre-line;font-variant-numeric:tabular-nums}#notice{color:#8a331b}#ar{position:fixed;inset:0;background:#111;overflow:hidden}#viewport{position:absolute;inset:0;overflow:hidden}#camera-feed,#application-canvas{width:100%;height:100%;position:absolute;inset:0;display:block}#camera-feed{object-fit:cover}#application-canvas{touch-action:none;background:transparent}#tools,#bottom{z-index:10001;position:fixed;left:0;right:0;padding:10px 16px;color:white;pointer-events:none}#tools{top:0;display:flex;align-items:center;justify-content:space-between;padding-top:max(env(safe-area-inset-top),12px);background:linear-gradient(#0008,transparent)}#bottom{bottom:0;text-align:center;background:linear-gradient(transparent,#000b);padding-bottom:max(env(safe-area-inset-bottom),14px)}#tools button,#bottom button{pointer-events:auto}#status{font-size:15px;text-shadow:0 1px 4px black}#place{display:block;margin:8px auto 0;min-width:170px}#target{position:absolute;top:50%;left:50%;width:32px;height:32px;transform:translate(-50%,-50%);border:3px solid #80efab;border-radius:50%;box-shadow:0 1px 4px #142a21}body.active{overflow:hidden}[hidden]{display:none!important}
+#blippar-engine{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}#notice:not(:empty){padding:10px 14px;border-left:3px solid #ae6f1b;background:#fff3dc}#status{display:inline-block;padding:3px 10px;border-radius:6px;background:#14241dd9;color:white}#tools b{background:#14241dcc;padding:2px 8px;border-radius:5px}#end{position:relative}
+#rescan{display:block;margin:8px auto 0}
+body.alva-active #bottom{padding:12px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,18,15,.89))}
+body.alva-active #status{display:block;width:fit-content;max-width:34em;margin:0 auto 8px;font-size:15px;line-height:1.4;padding:7px 11px}
+body.alva-active #place{min-width:min(82%,280px);min-height:50px;font-weight:700}
+body.alva-active #ar,body.alva-active #ar button{touch-action:none;-webkit-user-select:none;user-select:none}
+#adjust{display:grid;grid-template-columns:clamp(56px,17vw,78px) minmax(96px,138px) clamp(56px,17vw,78px);align-items:start;justify-content:center;gap:clamp(9px,3vw,19px);padding:2px 0 4px}
+#adjust button{display:grid;place-content:center;min-height:56px;margin:0;padding:7px;color:#13211c;background:#fff;border:3px solid #17231d;border-radius:7px;box-shadow:0 2px 4px #0003}
+#adjust button:active{background:#d9e8de}
+#adjust svg{width:37px;height:30px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#adjust #replace{margin-top:12px;min-height:58px;font:600 17px/1.2 -apple-system,sans-serif}
+#replace small{font:500 14px/1.2 -apple-system,sans-serif;color:#32453a}
+body.alva-active #end,#alva-retry{min-height:48px}
+@media(max-height:430px){#adjust #replace{margin-top:0}body.alva-active #bottom{padding-top:3px}}
+#target{padding:0;min-height:46px;width:46px;height:46px;background:#204a392c;cursor:pointer;z-index:2}
+#rate-toggle{position:absolute;top:max(12px,env(safe-area-inset-top));right:78px;position:fixed;min-height:44px;font-size:14px}
+#alva-retry{display:block;margin:6px auto}
+#tools #alva-retry{margin:0 auto 0 8px;min-height:46px;font-size:14px}
+#place[data-pending="true"]{background:#fff;color:#214e3d}
+#desk-guide{position:absolute;z-index:4;inset:0;padding:70px 12px max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:8px;pointer-events:none}
+#desk-still{display:block;max-height:calc(100% - 110px);max-width:100%;width:auto;height:auto;flex:none;pointer-events:auto;cursor:crosshair}
+#desk-actions{background:#14241df0;color:#fff;border-radius:9px;padding:9px 12px;text-align:center;pointer-events:auto}
+#desk-actions span{display:block;line-height:1.4;margin-bottom:5px}
+#desk-guide:has(#desk-still:not([hidden])){background:#0a120fec;justify-content:center}
+body.calibrating #bottom,body.calibrating #target,body.calibrating #alva-retry{display:none!important}
+#desk-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#bottom>#desk-repeat{display:block;margin:5px auto 0}
+</style>
+<style>
+#camera-feed{pointer-events:none}
+#live-feed{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden;object-fit:cover;object-position:center;pointer-events:none}
+#viewport[data-preview-frame] #live-feed{visibility:visible}
+#application-canvas{visibility:hidden}
+#viewport[data-placement-frame] #application-canvas{visibility:visible}
+#desk-overlay{position:absolute;inset:0;pointer-events:none;z-index:1}
+#desk-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38%;height:33%;border:2px dashed #fff;border-radius:12px;box-shadow:0 0 0 1px #17261f99,inset 0 0 0 1px #17261f80}
+.grain-point{position:absolute;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 1.5px #18251e,0 1px 5px #0007}
+.grain-point{width:13px;height:13px;border:3px solid #8df9ef}
+#target{background:transparent}#target.search{border:2px dashed white}#adjust button{touch-action:manipulation}#bottom #status{white-space:normal}#tools{justify-content:flex-end}
+#optics-check{position:absolute;inset:0;z-index:11000;pointer-events:none;color:white}
+#optics-check:before,#optics-check:after{content:"";position:absolute;top:var(--guide-y,50%);transform:translate(-50%,-50%);height:40px;width:2px;background:white;box-shadow:0 0 0 1px black}
+#optics-check:before{left:var(--guide-left,20%)}#optics-check:after{left:var(--guide-right,80%)}
+#optics-panel{position:absolute;bottom:0;left:0;right:0;background:#14241df2;max-height:43%;overflow:auto;padding:10px 15px max(14px,env(safe-area-inset-bottom));pointer-events:auto}
+#optics-panel p{font-size:14px;margin:2px 0 6px}
+#optics-panel label{display:inline-block;margin-right:14px}#optics-panel input{display:block;width:6em;color:#172b22}
+#setup{border-left:3px solid #557968;padding:0 0 0 14px;list-style:none;margin:16px 0 20px}
+#setup li+li{margin-top:9px}#setup strong{margin-right:.4em}
+#instruction{width:min(100%,26rem);margin:0 auto 8px;background:rgba(17,35,29,.94);border:1px solid #ffffff36;color:white;border-radius:12px;padding:10px 14px;line-height:1.4;text-align:left}
+#instruction-title{display:block;font-size:17px}#instruction-detail{display:block;font-size:14px;color:#f0f4ed}
+#instruction-detail:not(:empty){margin-top:3px}#instruction[data-stage="ready"]{background:#1d523f}
+#pace{display:none;align-items:center;gap:9px;font-size:13px;margin:8px 0 0;color:#d9eade}
+#instruction:is([data-stage="right"],[data-stage="left"],[data-stage="sweepRight"],[data-stage="sweepBack"]) #pace{display:flex}
+#rail{position:relative;width:104px;height:3px;background:#839b8f;border-radius:3px;margin:0 6px}
+#dot{position:absolute;width:12px;height:12px;background:#dcf69b;border-radius:50%;top:50%;transform:translate(-50%,-50%);left:0}
+#instruction:is([data-stage="right"],[data-stage="sweepRight"]) #dot{animation:slide-right var(--slide-time) ease-in-out both}
+#instruction:is([data-stage="left"],[data-stage="sweepBack"]) #dot{animation:slide-left var(--slide-time) ease-in-out both}
+@keyframes slide-right{from{left:0}to{left:100%}}@keyframes slide-left{from{left:100%}to{left:0}}
+@media(prefers-reduced-motion:reduce){#instruction #pace #rail{display:none}}
+#grain-mode{font:inherit;font-size:16px;margin:0 0 12px 6px;min-height:44px}
+#measure-ready{display:none}
+#place:disabled{background:#31433e;color:#d3dcd7;border-color:#8e9b95}
+#place:enabled{background:#dcf69b;color:#143428;border-color:#dcf69b}
+#joint-results[hidden]{display:none}#joint-results:not([hidden]){display:block}#contact-step:not([hidden]){display:block;text-align:center;color:white;background:#20392e;padding:3px 8px;border-radius:6px} #measurements input[type=checkbox]{width:auto;display:inline;vertical-align:middle}#switcher{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}#switcher button{font:600 1rem system-ui;min-width:6.5em;min-height:44px;border:1px solid #52736b;border-radius:9px;background:#fff;color:#24493e;touch-action:manipulation}#switcher button[aria-pressed="true"]{background:#215448;color:#fff}#switch-status:not(:empty){width:100%;text-align:center;background:#203d35;color:white}#ar #switcher{display:none}#ar:has(#viewport[data-placement-frame]) #switcher{display:flex;margin:.35rem 0}#ar #switcher,#ar:has(#viewport[data-placement-frame]) #switcher{display:none}#menu>label{display:block;margin:.55rem 0}#menu>label input,#menu>label select{font:inherit;max-width:100%}#trial-hint:not([hidden]){display:block;margin:0 auto .45rem;padding:.5rem .8rem;max-width:28rem;color:white;background:#20392e;border-radius:.5rem}
+#bottom[data-trial-guidance] :is(#status,#instruction,#contact-step){display:none}
+#tools {
+    padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:flex-end;
+}
+#tools button {
+    min-width:44px;
+    padding-inline:.6rem;
+    font-size:15px;
+    line-height:1.25;
+}
+#tools button:active {background:#dcf69b}
+#tools .distance {font-size:14px;min-height:44px;min-width:85px;touch-action:manipulation;padding:4px 7px;background:#18332a;color:white}
+#tools .distance[aria-pressed=true] {background:#e1f6be;color:#143229;box-shadow:inset 0 0 0 2px #3c7950}
+#tools .distance[hidden] {display:none}
+#tools #size-state {margin-right:auto;font-size:14px}
+#symptoms {
+    display:grid;
+    gap:5px;
+    width:100%;
+    max-width:28rem;
+    margin-inline:auto;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+#symptoms:not(:has(button:not([hidden]))) {display:none}
+#tools #symptoms button {
+    min-height:44px;
+    font-size:clamp(14px,3.75vw,15px);
+    line-height:1.2;
+    padding:4px 2px;
+    word-break:keep-all;
+    touch-action:manipulation;
+}
+#symptoms #mark-shake {background:#e1f6be;color:#153727;font-weight:600}
+#symptoms #mark-shake:active {background:#badc83}
+#measurements {min-inline-size:0;border:1px solid #a7bcb0;border-radius:10px}
+#measurements label {display:block;margin:.4rem 0;font-size:15px}
+#measurements input, #menu > label input, #menu > label select {font-size:16px}
+#menu > label select {min-height:44px}
+#menu #retry-of {width:auto;min-height:0;vertical-align:middle}
+#start, #save-attempt {width:100%;font-weight:600}
+#trial-steps {padding-inline-start:1.4rem;line-height:1.55}
+#trial-steps li+li {margin-top:.5rem}
+#joint-results {white-space:pre-line;font-variant-numeric:tabular-nums}
+#comparison-result, #contact-result {font-size:14px}
+#feedback-row label {display:block;font-weight:600}
+#trial-feedback {
+    box-sizing:border-box;
+    width:100%;
+    min-height:6rem;
+    padding:.65rem;
+    margin-top:.35rem;
+    font:inherit;
+    font-size:16px;
+    color:inherit;
+    border:1px solid #87968e;
+    border-radius:.4rem;
+    resize:vertical;
+}
+@media(max-width:375px) {
+    #symptoms {gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:315px) {
+    #tools #symptoms button {font-size:13px;padding-inline:0}
+    #symptoms {gap:3px;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#symptoms #mark-size {grid-column:span 2}
+#tools #size-state {font-size:12px;line-height:1.2;max-width:6.2em}
+#tools #end {min-height:44px}
+#tools .distance {font-size:13px;min-width:86px}
+@media (max-width:355px){#tools #size-state{flex-basis:100%;max-width:none}}
+.format{font-weight:700;color:#24513e}#format-report{white-space:pre-line;font-size:15px;font-variant-numeric:tabular-nums;border-left:3px solid #326854;padding:.5rem .7rem;background:#fff}#menu>label{font-size:15px}#menu #start{min-height:52px}#menu #notice:empty{margin:0}</style><style>#menu {padding-top:max(18px,env(safe-area-inset-top))}
+#menu .brand {margin:0 0 6px}
+#menu h1 {font-size:clamp(22px,6vw,29px);line-height:1.4;margin:6px 0}
+#menu h1+p {font-size:14px;margin:7px 0 12px;line-height:1.55}
+#menu>label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;line-height:1.3}
+#menu>label input,#menu>label select{width:57%;min-width:0;min-height:44px;border:1px solid #809d8e;border-radius:8px;background:#fff;color:#183c30;padding:7px 8px;margin:0}
+.launch {display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:16px;align-items:stretch}
+#menu #start,#quick-view,#try-again{min-height:52px;padding:11px 8px;border-radius:10px;touch-action:manipulation;font:600 16px/1.4 system-ui}
+#menu #start:disabled{background:#536b60;color:white;opacity:.8}
+#quick-view,#try-again:not([hidden]){display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1c543f;border:1px solid #457760;background:#fff}
+#quick-view:active,#try-again:active{background:#d8eddd}
+#launch-state{font-size:14px;margin:8px 0;color:#385c4d}
+#try-again{margin-top:7px}
+#notice{overflow-wrap:anywhere}
+@media(max-width:355px){#menu{padding-inline:15px}#menu>label{font-size:14px}}
+</style></head>
+<body data-algorithm="v124" data-format="sog" data-version="nabe-startup-v124-sog"><main id="menu"><p class="brand">深廣　/　WebAR v124-C　/　外皿 25 cm　·　R2</p><div class="format">C　SOG v3　2.84 MB</div><h1 id="subject">とらふぐ鍋セットを机に置く</h1>
+<p>置きたい場所の木目を斜め上から映し、同じ場所に向けてiPhoneを横へ少し動かして戻します。「ここに置く」が点いたらタップします。</p>
+<select hidden id="grain-mode" aria-label="追跡方式"><option selected value="spread">直近版</option></select>
+<label>今回映す机
+    <select id="desk-kind" aria-label="測定する机">
+        <option value="unspecified">未指定</option>
+        <option value="ordinary">普通〜濃い木目</option>
+        <option value="weak">薄い木目</option>
+        <option value="busy">細かく不規則な模様</option>
+        <option value="repetitive">繰り返し模様</option>
+        <option value="blank">無地</option>
+    </select>
+</label>
+<label>机の呼び名 <input id="case-table" maxlength="40" placeholder="例：机B"></label>
+<label>明るさ <input id="case-light" value="通常" maxlength="40"></label>
+<label>鍋データの読み込み
+    <select id="case-load">
+        <option value="cold">毎回再取得</option>
+        <option value="warm">キャッシュ利用可</option>
+    </select>
+</label>
+<div class="launch"><button id="start" class="primary" disabled>ARを開始</button><a id="quick-view" href="./sog-3d.html">3Dで見る</a></div><div id="launch-state"><span id="init-hint" role="status">ARを準備中です。3Dは先に開けます。</span><a id="try-again" href="" hidden>もう一度読み込む</a></div><noscript>SafariでJavaScriptを有効にして開いてください。</noscript>
+<p id="notice" role="status"></p>
+<p id="format-report" hidden role="status"></p><p id="feedback-row" hidden>
+    <label for="trial-feedback">この回のフィードバック（自由記述・任意）</label>
+    <textarea id="trial-feedback" rows="4" placeholder="例　40〜45 cmでは安定。60〜65 cmで振った後、手前にずれ、斜めになった。"></textarea>
+</p>
+<fieldset id="measurements" hidden>
+    <legend>机上で測った寸法（任意）</legend>
+    <label>配置直後の皿の外幅（cm）
+        <input id="dish-width" type="number" min="0.1" step="any" inputmode="decimal">
+    </label>
+    <label>元の位置に戻った後の皿の外幅（cm）
+        <input id="dish-width-return" type="number" min="0.1" step="any" inputmode="decimal">
+    </label>
+    <label>横へ30 cm動かしたときの最大のずれ（cm）
+        <input id="dish-drift" type="number" min="0" step="any" inputmode="decimal">
+    </label>
+    <p id="contact-result"></p>
+</fieldset>
+<p><button id="save-attempt" type="button" class="primary" hidden>この1回の測定票を保存</button></p>
+<p id="retry-of-row" hidden>
+    <label><input id="retry-of" type="checkbox">次回をこの試行の再試行として記録（元の測定票も一緒に保存）</label>
+</p>
+<p id="comparison-result" hidden aria-live="polite"></p>
+<p id="joint-results" hidden aria-live="polite"></p>
+<p><a id="compare-same-desk" href="./">同じ条件でほかの形式を開く</a></p>
+<ol id="trial-steps">
+    <li>押せるようになったらすぐに配置し、スマホを10秒止めます。鍋が木目に対して震えた瞬間に「震えた」を押し、そのまま2秒ほど様子を見ます。</li>
+    <li>皿の横に定規を置き、配置直後の外幅を測ります。</li>
+    <li>横から皿底に近づき、元の木目と角度に戻って外幅を測ります。3往復して変化が最も大きかった幅を記入します。</li>
+    <li>横へ30 cm動き、木目に対するずれを測ります。一周したときの接地も確認します。</li>
+    <li>背面レンズから鍋の中心まで40〜45 cmで「40〜45 cm」を押し、木目を残して左右30 cmを2秒で3往復。2秒止めてから角度を変えます。60〜65 cmでも同様に試し、「ずれた」「傾いた」「消えた」は気づいたときに押してください。 次に木目を外し、戻らなければ「置き直す」を使います。</li>
+</ol>
+<p>置いた直後に大きすぎる場合も「大きさが変わった」を押してください。浮き・沈み・消失に気づいたらすぐ記録し、さらに2秒映します。症状を押すと前後各1.5秒の鍋の動きが測定票に残ります。鍋が戻らないときは「置き直す」を使えます。配置できなかった回も「終了」後に自由記述と測定票を保存できます。</p>
+<p>目安は皿の外幅23.75〜26.25 cm、戻った後の幅の差1 cm以内、横ずれ3 cm以内です。</p>
+<p><a id="back" href="./">形式の比較へ</a></p>
+<small>皿の目標外幅は25 cmです。カメラとモーションの利用を許可してください。</small>
+<small id="trace-info" hidden>検証用の測定票には、スマホの相対位置・向き・加速度が含まれます。木目の追跡率と机面を見失った時間を記録します。鍋の動きの照合用に、開始から最大60秒分を、この回のJSONに保存できます。</small>
+</main><div id="ar" hidden><div id="viewport"><video id="camera-feed" muted playsinline autoplay></video><canvas id="live-feed" aria-hidden="true"></canvas><canvas id="paired-feed" hidden aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></canvas><canvas id="application-canvas"></canvas></div>
+<div id="tools">
+    <b hidden id="size-state" role="status"></b>
+    <button id="optics-open" hidden>画角を測る</button>
+    <button id="resume-camera" hidden>カメラを再開</button>
+    <button type="button" class="distance" id="range-40" aria-pressed="false" hidden>40〜45 cm</button>
+    <button type="button" class="distance" id="range-60" aria-pressed="false" hidden>60〜65 cm</button>
+    <button id="end">終了</button>
+    <div id="symptoms" role="group" aria-label="見え方の変化を記録">
+        <button type="button" id="mark-shake" hidden>震えた</button>
+        <button type="button" id="mark-float" hidden>浮いた</button>
+        <button type="button" id="mark-sink" hidden>沈んだ</button>
+        <button type="button" id="mark-gone" hidden>消えた</button>
+        <button type="button" id="mark-shift" hidden>ずれた</button>
+        <button type="button" id="mark-tilt" hidden>傾いた</button>
+        <button type="button" id="mark-size" hidden>大きさが<wbr>変わった</button>
+    </div>
+</div>
+<button id="target" class="search" aria-label="この位置に鍋を置く"></button>
+<div id="desk-overlay" hidden aria-hidden="true"><div id="desk-frame"></div><i class="grain-point" hidden></i><i class="grain-point" hidden></i><i class="grain-point" hidden></i></div>
+<div id="bottom"><span id="status" role="status"></span><small id="contact-step" hidden></small>
+<div id="instruction" role="status" aria-atomic="true" hidden><strong id="instruction-title"></strong><span id="instruction-detail"></span>
+<div id="pace" aria-hidden="true"><span id="rail"><span id="dot"></span></span><span>動かすテンポ</span></div></div>
+<small id="trial-hint" hidden role="status" aria-live="polite"></small><button aria-describedby="trial-hint" id="place" class="primary">ここに置く</button>
+<a id="view-if-stuck" hidden href="./sog-3d.html" style="background:#fff;color:#174937;padding:.5rem;border-radius:.5rem;pointer-events:auto">3Dで見る</a><div id="recovery"><button id="retry">再試行</button> <a style="pointer-events:auto;background:white;border-radius:8px;padding:12px" href="./sog-3d.html">3Dで見る</a></div>
+<div id="adjust" hidden><button id="turn-left" aria-label="鍋を左に回す">↶</button><button id="replace">置き直す</button><button id="turn-right" aria-label="鍋を右に回す">↷</button></div></div>
+<div id="optics-check" hidden aria-label="定規による画角の測定"><div id="optics-panel">
+<p id="optics-help" role="status">机に定規を横向きに置き、背面レンズを真下に向け、iPhoneを机と平行にします。定規の目盛りが左右の白線に重なる高さで映像を固定してください。</p>
+<button id="freeze">映像を固定</button>
+<form id="optics-form" hidden><label>レンズから定規の面までの高さ（cm）<input id="lens-height" type="number" min="0.1" step="any" inputmode="decimal" required></label>
+<label>白線2本の間の目盛り幅（cm）<input id="ruler-span" type="number" min="0.1" step="any" inputmode="decimal" required></label>
+<button type="submit">測定を保存して終了</button></form>
+<button id="optics-close">測らずに終了</button></div></div></div>
+
+<script>(async()=>{
+const retry=document.getElementById("try-again");
+const hint=document.getElementById("init-hint");
+const timer=setTimeout(()=>{hint.textContent="準備に時間がかかっています。";retry.hidden=false;},10000);
+function done(){clearTimeout(timer);hint.hidden=true;retry.hidden=true;}
+function failed(){clearTimeout(timer);hint.hidden=false;hint.textContent="読み込みを完了できませんでした。";retry.hidden=false;}
+retry.addEventListener("click",()=>{const u=new URL(location.href);u.searchParams.set("restart",Date.now());retry.href=u.href;});
+const rev=new URL(location.href).searchParams.get("restart");
+const suffix=rev?"?restart="+encodeURIComponent(rev):"";
+try{
+const url=new URL(location.href);
+url.searchParams.delete('asset');
+for(const [key,value] of Object.entries({desk:'ordinary',table:'机B',light:'通常',load:'cold'}))
+    if(!url.searchParams.has(key))url.searchParams.set(key,value);
+url.searchParams.set('improvement','spread');
+url.searchParams.set('review','1');
+if(url.href!==location.href){try{history.replaceState(null,'',url);}catch{location.replace(url.href);return;}}
+await import('./ar.mjs'+suffix);
+if(document.getElementById('start').disabled)throw Error('開始処理を確認できませんでした。');
+done();
+}catch(error){failed();    const format=document.body.dataset.format,spec=({"ply":{"letter":"A","label":"圧縮PLY","bytes":6117242,"sha256":"b71245ab113f990b14effc9d569e983d2861bc9ac207e2a89d55a5c46337ecd9"},"spz":{"letter":"B","label":"SPZ v4","bytes":2540387,"sha256":"ebc7895162a42d69de4da284b4d639d856a9c0f049b1ce4f01cf634590249183"},"sog":{"letter":"C","label":"SOG v3","bytes":2844418,"sha256":"e0ce9eab45a53390352f7e8b87db57381bace441b61904629129bfc16073c6d3"}})[format];
+    const id=new Date().toISOString(),version=document.body.dataset.algorithm;
+    document.querySelector('#feedback-row').hidden=false;
+    const button=document.querySelector('#save-attempt');button.hidden=false;
+    button.onclick=()=>{
+        const unreached={status:'not-reached',trialMs:null,sinceStartActionMs:null,sinceCameraRequestMs:null,sinceStreamMs:null};
+        const text=document.querySelector('#trial-feedback').value;
+        const row={id,version,manual:{feedbackText:text.trim()?text:null},appTrial:{study:'nabe-v124-formats-20261219-r2',format,packageBytes:spec.bytes,fileSha256:spec.sha256,algorithm:version,base:'v120',feedbackFormat:'free-text-v1'},events:{},formatMetrics:{format,...spec,error:{stage:'app-load', message:error.message}},
+            presentation:{endReason:'app-load-failed',error:error.message,permissionTapMs:null,streamResolvedMs:null,
+            milestones:{buttonVisible:unreached,buttonEnabled:unreached,firstDish:unreached}},displayedModels:[],conditions:Object.fromEntries(new URL(location.href).searchParams)};
+        const href=URL.createObjectURL(new Blob([JSON.stringify([row],null,2)],{type:'application/json'}));
+        const a=document.createElement('a');a.href=href;a.download='fukahiro-nabe-'+version+'-'+format+'-notes-failed-'+id.replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(href),8000);
+    };
+    document.querySelector('#notice').textContent='このブラウザーでARを準備できませんでした。'+error.message;
+
+}
+})();</script></body></html>
