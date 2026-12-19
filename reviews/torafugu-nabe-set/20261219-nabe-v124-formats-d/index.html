@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深廣｜とらふぐ鍋セットのWebAR形式比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#173a31;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Yu Gothic",sans-serif}
+main{width:min(100%,34rem);margin:auto;padding:max(30px,env(safe-area-inset-top)) 21px max(32px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin:0 0 28px}
+header b{font:700 25px/1 "Yu Mincho",serif;letter-spacing:.1em}
+header span{font:600 12px/1.5 system-ui;letter-spacing:.08em;margin-left:auto}
+svg{width:39px;height:39px}
+h1{font-size:clamp(24px,6.3vw,32px);line-height:1.35;letter-spacing:.01em;margin:0 0 .25em}
+p{margin:0 0 20px;font-size:14px;color:#49645b}
+nav{display:grid;gap:11px}
+a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #ced9d0;border-radius:14px;padding:17px 16px;text-decoration:none;color:inherit}
+a:active{background:#e6efe5}
+a:focus-visible,summary:focus-visible{outline:3px solid #ba7c3d}
+a b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:600 18px/1 system-ui;color:#fff;background:#235344}
+strong{font-size:19px}
+a span{margin-left:auto;font:500 15px/1.4 system-ui;font-variant-numeric:tabular-nums}
+a:after{content:"";width:8px;height:8px;border:solid #3f6356;border-width:2px 2px 0 0;transform:rotate(45deg)}
+a small{font-size:12px;font-weight:500;display:block;color:#547266}
+section{margin:24px 0 16px;padding:16px 0;border-block:1px solid #c7d3c9}
+h2{margin:0 0 6px;font-size:14px;font-weight:600}
+#conditions{font-weight:600;overflow-wrap:anywhere}
+section p{margin:5px 0 0}
+summary{font-size:16px;font-weight:600;cursor:pointer;padding:9px 0}
+ol{margin:0;padding-left:1.4em;font-size:15px}
+li+li{margin-top:10px}
+@media(max-width:350px){main{padding-inline:14px}a{gap:9px;padding:14px 10px}strong{font-size:17px}}
+nav a:last-child{border-color:#48725a;background:#f3faf1}nav a:last-child strong{font-size:clamp(14px,4.3vw,18px)}nav a b{flex-shrink:0}nav a span{white-space:nowrap}nav a{padding-block:12px}@media(max-width:375px){nav a{padding-inline:10px;gap:9px}nav a span{font-size:14px}}</style></head>
+<body><main>
+<header><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#285543" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="22" cy="22" r="20.5"/><path d="M9 23h26m-23 0q1 10 10 10t10-10M16 34h12M12 20q10-8 20 0H12Zm8-5h4M17 13q-3-2 0-5m6 4q-3-2 0-5m5 7q-3-2 0-5"/></svg><b>深廣</b><span>WebAR　/　v124-C　·　R2＋D</span></header>
+<h1>とらふぐ鍋セット</h1>
+<p>外皿 25 cm　·　99,793 点　·　SH 次数 3</p>
+<nav aria-label="比較するファイル形式">
+<a href="./ply.html"><b>A</b><strong>圧縮PLY<small>現行版</small></strong><span>6.12 MB</span></a>
+<a href="./spz.html"><b>B</b><strong>SPZ v4</strong><span>2.54 MB</span></a>
+<a href="./sog.html"><b>C</b><strong>SOG v3</strong><span>2.84 MB</span></a>
+<a href="./d.html"><b>D</b><strong>PLY＋可逆圧縮<small>端末でAを完全復元</small></strong><span>3.21 MB</span></a>
+</nav>
+<section><h2>今回の測定条件</h2>
+<div id="conditions">机B · 普通〜濃い木目 · 通常 · 毎回再取得</div>
+<p>各形式の開始画面で変更できます。終了後は測定票を保存し、「同じ条件でほかの形式を開く」で戻ってください。</p></section>
+<details open><summary>iPhoneでの比べ方</summary>
+<ol>
+<li>Safariで同じ机・照明・回線を使います。まず「毎回再取得」でAとDを比べ、続けてBとCを試します。</li>
+<li>同じ木目を映し、「ここに置く」が点いたらすぐにタップします。10秒止めてから横に動き、低い角度から皿底を確認して戻ります。</li>
+<li>震えや消失に気づいたら画面のボタンを押し、さらに2秒映します。終了後に色やツヤ、皿の縁の違いも自由記述に残します。</li>
+<li>表示できなかった回もJSONを保存します。次に「キャッシュ利用可」で同じ手順を繰り返します。</li>
+</ol></details>
+</main>
+<script type="module">
+const q=new URL(location.href).searchParams;
+const settings={desk:'ordinary',table:'机B',light:'通常',load:'cold'};
+for(const k of Object.keys(settings))if(q.get(k))settings[k]=q.get(k);
+const desks={ordinary:'普通〜濃い木目',weak:'薄い木目',busy:'細かく不規則な模様',repetitive:'繰り返し模様',blank:'無地',unspecified:'未指定'};
+document.getElementById('conditions').textContent=[settings.table,desks[settings.desk]||settings.desk,settings.light,settings.load==='cold'?'毎回再取得':'キャッシュ利用可'].join(' · ');
+for(const a of document.querySelectorAll('nav a')){
+ const dest=new URL(a.href);for(const [key,value] of Object.entries(settings))dest.searchParams.set(key,value);a.href=dest.href;
+}
+</script></body></html>
