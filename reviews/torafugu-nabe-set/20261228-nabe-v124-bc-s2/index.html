@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深廣｜とらふぐ鍋セット　AR表示の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#1b332e;font:16px/1.65 system-ui,"Hiragino Kaku Gothic ProN",sans-serif}main{max-width:32rem;margin:auto;padding: max(1.2rem,env(safe-area-inset-top)) 1.15rem max(2rem,env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center;color:#39594c;font-size:.82rem}header strong{font-family:serif;font-weight:600;letter-spacing:.14em;font-size:1.28rem;color:#15372f}h1{font:600 clamp(1.42rem,6.2vw,1.85rem)/1.55 "Hiragino Mincho ProN",serif;margin:1.15rem 0 .35rem;letter-spacing:.04em}h2{font-size:1.03rem;margin:1.25rem 0 .35rem}p{margin:.25rem 0}#conditions{font-size:.87rem;color:#4b6057;overflow-wrap:anywhere}nav{display:grid;gap:.65rem;margin:1rem 0}nav a{display:grid;grid-template-columns:1.16fr 1fr auto;align-items:center;background:#14483d;color:white;text-decoration:none;border-radius:.85rem;padding:.77rem 1.15rem;min-height:4.65rem}nav a:active{background:#0c3029}nav a:focus-visible{outline:3px solid #b46027;outline-offset:3px}nav strong{font-size:1.27rem;letter-spacing:.04em}nav span{line-height:1.4;font-size:1rem}nav small{display:block;font-size:.8rem;color:#dbebdf;font-variant-numeric:tabular-nums}nav i{font:1.9rem sans-serif}ol{padding-left:1.4rem;margin:.5rem 0 0}li{margin:.35rem 0}li::marker{color:#985123;font-weight:600}footer{margin-top:1.3rem;padding-top:.9rem;border-top:1px solid #c4cbbf;font-size:.84rem;color:#4b6057}details{margin-top:1rem}summary{cursor:pointer;font-weight:600;padding:.5rem 0}details p{font-size:.92rem}
+</style></head><body>
+<main>
+<header><strong>深廣</strong><span>WebAR v124-C　/　外皿 25 cm</span></header>
+<h1>とらふぐ鍋セットのAR比較</h1>
+<p id="conditions">机B · 普通〜濃い木目 · 通常 · 毎回再取得</p>
+<nav aria-label="比較する候補"><a href="./spz.html"><strong>B</strong><span>SPZ v4<small>2.54 MB</small></span><i aria-hidden="true">›</i></a>
+<a href="./sog.html"><strong>現行C</strong><span>SOG v3<small>2.84 MB</small></span><i aria-hidden="true">›</i></a>
+<a href="./sog-s2.html"><strong>改善版C</strong><span>SOG v3<small>2.84 MB</small></span><i aria-hidden="true">›</i></a></nav>
+<p>現行Cと改善版Cは同じ鍋のデータです。改善版Cは配置前に描画の準備をします。</p>
+<h2>置いた直後の2秒を確認</h2>
+<ol>
+<li>上から順に開き、「ARを開始」を押します。同じ机と明るさで試してください。</li>
+<li>鍋を置いたら2秒静止します。一瞬でも見えなくなったら「消えた」を押します。</li>
+<li>ゆっくり横に動き、細部の見え方と動きの滑らかさを確認します。</li>
+<li>「終了」後、毎回、感想と測定票を保存します。置けなかった回も残してください。</li>
+</ol>
+<details><summary>順番を変えてもう一度試すには</summary>
+<p>2周目は現行C → 改善版C → B、3周目は改善版C → B → 現行Cで試します。キャッシュ利用可の試験は別に行ってください。</p>
+</details>
+<footer>初回はiPhoneのSafariだけでお試しください。3D表示は外観の確認用です。測定票は端末に保存されます。</footer>
+</main>
+<script type="module">
+const q=new URL(location.href).searchParams;
+const settings={desk:'ordinary',table:'机B',light:'通常',load:'cold'};
+for(const k of Object.keys(settings))if(q.get(k))settings[k]=q.get(k);
+const desks={ordinary:'普通〜濃い木目',weak:'薄い木目',busy:'細かく不規則な模様',repetitive:'繰り返し模様',blank:'無地',unspecified:'未指定'};
+document.getElementById('conditions').textContent=[settings.table,desks[settings.desk]||settings.desk,settings.light,settings.load==='cold'?'毎回再取得':'キャッシュ利用可'].join(' · ');
+for(const a of document.querySelectorAll('nav a')){
+ const dest=new URL(a.href);for(const [key,value] of Object.entries(settings))dest.searchParams.set(key,value);a.href=dest.href;
+}
+</script></body></html>
+
